@@ -42,7 +42,7 @@ rule=32 maxFontA=32 max=32
 031 18A |GSTIN: GSTIN123456|
 032 00A ||
 033 00A ||
-034 30  |Powered by FloPOS (flopos.com)|
+034 15  |cantaroarte.com|
 === backend classic 42 columns ===
 rule=42 maxFontA=42 max=42
 001 30  |Flo Parity Cafe|
@@ -76,7 +76,7 @@ rule=42 maxFontA=42 max=42
 029 18A |GSTIN: GSTIN123456|
 030 00A ||
 031 00A ||
-032 30  |Powered by FloPOS (flopos.com)|
+032 15  |cantaroarte.com|
 === backend classic 48 columns ===
 rule=48 maxFontA=48 max=48
 001 30  |Flo Parity Cafe|
@@ -108,7 +108,7 @@ rule=48 maxFontA=48 max=48
 027 18A |GSTIN: GSTIN123456|
 028 00A ||
 029 00A ||
-030 30  |Powered by FloPOS (flopos.com)|
+030 15  |cantaroarte.com|
 === backend compact 32 columns ===
 rule=32 maxFontA=32 max=32
 001 15A |Flo Parity Cafe|
@@ -146,7 +146,7 @@ rule=32 maxFontA=32 max=32
 033 10A |Thank you!|
 034 00A ||
 035 00A ||
-036 30  |Powered by FloPOS (flopos.com)|
+036 15  |cantaroarte.com|
 === backend compact 42 columns ===
 rule=42 maxFontA=42 max=42
 001 15A |Flo Parity Cafe|
@@ -182,7 +182,7 @@ rule=42 maxFontA=42 max=42
 031 10A |Thank you!|
 032 00A ||
 033 00A ||
-034 30  |Powered by FloPOS (flopos.com)|
+034 15  |cantaroarte.com|
 === backend compact 48 columns ===
 rule=48 maxFontA=48 max=48
 001 15A |Flo Parity Cafe|
@@ -216,9 +216,9 @@ rule=48 maxFontA=48 max=48
 029 10A |Thank you!|
 030 00A ||
 031 00A ||
-032 30  |Powered by FloPOS (flopos.com)|
+032 15  |cantaroarte.com|
 === frontend classic 58mm ===
-rule=32 maxFontA=32 max=36
+rule=32 maxFontA=32 max=33
 001 31  | Flo Parity Cafe|
 002 20A |            Table: 4|
 003 21A |           Asha Kumar|
@@ -250,13 +250,13 @@ rule=32 maxFontA=32 max=36
 029 00A ||
 030 00A ||
 031 28A |   Thank you for your visit!|
-032 36  |      Powered by FloPOS (flopos.com)|
+032 28  |             cantaroarte.com|
 033 00A ||
 034 00A ||
 035 00A ||
 036 00A ||
 === frontend classic 80mm ===
-rule=42 maxFontA=42 max=43
+rule=42 maxFontA=42 max=42
 001 36  |      Flo Parity Cafe|
 002 25A |                 Table: 4|
 003 26A |                Asha Kumar|
@@ -286,7 +286,7 @@ rule=42 maxFontA=42 max=43
 027 00A ||
 028 00A ||
 029 33A |        Thank you for your visit!|
-030 43  |             Powered by FloPOS (flopos.com)|
+030 35  |                    cantaroarte.com|
 031 00A ||
 032 00A ||
 033 00A ||
@@ -317,7 +317,7 @@ rule=32 maxFontA=32 max=42
 022 32A |Card                    Rs517.00|
 023 00A ||
 024 21A |           Thank you!|
-025 36  |      Powered by FloPOS (flopos.com)|
+025 28  |             cantaroarte.com|
 026 00A ||
 027 00A ||
 028 00A ||
@@ -348,7 +348,7 @@ rule=42 maxFontA=42 max=56
 022 42A |Card                              Rs517.00|
 023 00A ||
 024 26A |                Thank you!|
-025 43  |             Powered by FloPOS (flopos.com)|
+025 35  |                    cantaroarte.com|
 026 00A ||
 027 00A ||
 028 00A ||
