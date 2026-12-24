@@ -696,16 +696,16 @@ export function buildClassicReceiptBytes(
     }
   }
   if (header?.name) {
-    enc.align('center').bold(true).width(2).height(2);
+    enc.align('center').bold(true);
     safePrinterText(
       enc,
-      truncate(header.name.text, 16),
+      truncate(header.name.text, physicalCols),
       warnings,
       true,
       arabicShaping,
-      Math.floor(physicalCols / 2),
+      physicalCols,
     );
-    enc.width(1).height(1).bold(false).newline();
+    enc.bold(false).newline();
   }
 
   // Document meta: table, customer, invoice number + timestamp.

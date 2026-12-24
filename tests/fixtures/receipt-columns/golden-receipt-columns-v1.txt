@@ -9,7 +9,7 @@
 # Regenerate with: RECEIPT_COLUMN_GOLDEN=write npm run test:receipt-column-oracle
 === backend classic 32 columns ===
 rule=32 maxFontA=32 max=32
-001 30  |Flo Parity Cafe|
+001 15A |Flo Parity Cafe|
 002 32A |--------------------------------|
 003 25A |Invoice #: INV-PARITY-001|
 004 21A |22/8/2026 12:12:00 am|
@@ -45,7 +45,7 @@ rule=32 maxFontA=32 max=32
 034 15  |cantaroarte.com|
 === backend classic 42 columns ===
 rule=42 maxFontA=42 max=42
-001 30  |Flo Parity Cafe|
+001 15A |Flo Parity Cafe|
 002 42A |------------------------------------------|
 003 25A |Invoice #: INV-PARITY-001|
 004 21A |22/8/2026 12:12:00 am|
@@ -79,7 +79,7 @@ rule=42 maxFontA=42 max=42
 032 15  |cantaroarte.com|
 === backend classic 48 columns ===
 rule=48 maxFontA=48 max=48
-001 30  |Flo Parity Cafe|
+001 15A |Flo Parity Cafe|
 002 48A |------------------------------------------------|
 003 25A |Invoice #: INV-PARITY-001|
 004 21A |22/8/2026 12:12:00 am|
@@ -219,7 +219,7 @@ rule=48 maxFontA=48 max=48
 032 15  |cantaroarte.com|
 === frontend classic 58mm ===
 rule=32 maxFontA=32 max=33
-001 31  | Flo Parity Cafe|
+001 23A |        Flo Parity Cafe|
 002 20A |            Table: 4|
 003 21A |           Asha Kumar|
 004 23A |        xxxxxxxxxxx3210|
@@ -257,7 +257,7 @@ rule=32 maxFontA=32 max=33
 036 00A ||
 === frontend classic 80mm ===
 rule=42 maxFontA=42 max=42
-001 36  |      Flo Parity Cafe|
+001 28A |             Flo Parity Cafe|
 002 25A |                 Table: 4|
 003 26A |                Asha Kumar|
 004 28A |             xxxxxxxxxxx3210|

@@ -2276,14 +2276,14 @@ console.log(
     );
     const centeredLines = Buffer.from(centeredBytes).toString('utf8').split('\n');
     const nameLine = centeredLines.find((l) => l.includes('کافه فلو تهران'));
-    // Double-width store name at 48 columns leaves a 24-column budget; the
-    // 14-code-point name should get floor((24-14)/2) = 5 leading spaces.
+    // Normal-width store name on the 42-column 80mm raw layout; the
+    // 14-code-point name should get floor((42-14)/2) = 14 leading spaces.
     const leadMatch = nameLine?.match(/^(.*?)کافه/);
     const prefix = leadMatch?.[1] ?? '';
     const leadSpaces = prefix.length - prefix.replace(/ +$/, '').length;
     assert(
       'frontend shaping centers the Persian business name',
-      leadSpaces >= 3 && leadSpaces <= 7,
+      leadSpaces >= 12 && leadSpaces <= 16,
       `${leadSpaces} :: ${JSON.stringify(nameLine)}`,
     );
   }

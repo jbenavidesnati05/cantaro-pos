@@ -46,7 +46,12 @@ export default function StaffPage() {
   const tCommon = useTranslations('common');
   const tAuth = useTranslations('auth');
   const tSetup = useTranslations('setup');
-  const { currentTenant, replaceSessionToken } = useAuthStore();
+  const {
+    currentTenant,
+    replaceSessionToken,
+    user: currentUser,
+    updateCurrentUser,
+  } = useAuthStore();
   const canManagePermissions = tenantCan(currentTenant, 'authorization.manage');
   const canManageStaff = tenantCan(currentTenant, 'staff.operational.manage');
   const canManagePrivilegedStaff = tenantCan(currentTenant, 'staff.privileged.manage');
@@ -191,6 +196,12 @@ export default function StaffPage() {
             data.token,
             canResetCredentials && form.pin ? { has_pin: true } : undefined,
           );
+        }
+        if (currentUser && String(editingStaff.id) === String(currentUser.id)) {
+          updateCurrentUser({
+            name: data?.staff?.name ?? form.name,
+            email: data?.staff?.email ?? form.email,
+          });
         }
         toast.success(t('updatedToast'));
       } else {

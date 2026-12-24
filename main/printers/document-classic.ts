@@ -546,15 +546,15 @@ export function renderBillDocumentToClassicLines(
         }
         if (block.name) {
           segment.main.push(
-            '{STORE_NAME}{CENTER}{BOLD}{DOUBLE_HEIGHT}{DOUBLE_WIDTH}' +
+            '{STORE_NAME}{CENTER}{BOLD}' +
               truncateShapedLine(
                 block.name.text,
-                Math.floor(cols / 2),
+                cols,
                 options.arabicShaping,
                 options.language,
                 options.capabilities,
               ) +
-              '{/DOUBLE_WIDTH}{/DOUBLE_HEIGHT}{/BOLD}{/CENTER}',
+              '{/BOLD}{/CENTER}',
           );
           segment.sourceLines.main.push(block.name.text);
           segment.sourceControlLines.main.push(segment.main.at(-1) ?? '');

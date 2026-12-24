@@ -75,6 +75,7 @@ interface AuthState {
   loadFromStorage: () => Promise<void>;
   refreshAuthContext: () => Promise<void>;
   updateCurrentTenant: (updates: Partial<Tenant>) => void;
+  updateCurrentUser: (updates: Partial<Pick<User, 'name' | 'email'>>) => void;
   replaceSessionToken: (token: string, userUpdates?: Partial<User>) => void;
   syncAuthenticatedSession: (payload: {
     token: string;
@@ -292,8 +293,17 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       if (!state.currentTenant) return state;
       const updated = { ...state.currentTenant, ...updates };
       localStorage.setItem('tenant', JSON.stringify(updated));
-      return { currentTenant: updated };
+      return {
+        currentTenant: updated,
+        tenants: state.tenants.map((tenant) =>
+          tenant.id === updated.id ? { ...tenant, ...updates } : tenant,
+        ),
+      };
     });
+  },
+
+  updateCurrentUser: (updates) => {
+    set((state) => (state.user ? { user: { ...state.user, ...updates } } : state));
   },
 
   /** Replaces the active JWT after credential rotation without clearing user identity. */
