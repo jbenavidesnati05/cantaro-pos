@@ -26,6 +26,7 @@ import { Ltr } from '@/components/layout/Ltr';
 import { Button } from '@/components/ui/button';
 import { SettingsTabShell } from '@/components/settings/SettingsTabShell';
 import { LocalBackupCard } from '@/components/settings/LocalBackupCard';
+import { ClearSalesDialog } from '@/components/settings/ClearSalesDialog';
 import {
   Dialog,
   DialogContent,
@@ -290,6 +291,7 @@ export function DatabaseSettingsTab({
   confirm,
 }: DatabaseSettingsTabProps) {
   const t = useTranslations('settings');
+  const [clearSalesOpen, setClearSalesOpen] = useState(false);
   const tCommon = useTranslations('common');
   const { formatDateTime } = useFormatDate();
   const googleDriveJobActive = ['queued', 'snapshot_created', 'uploading', 'restoring'].includes(
@@ -1082,6 +1084,25 @@ export function DatabaseSettingsTab({
             </button>
           </div>
         )}
+      </div>
+
+      {/* Danger Zone: Clear Sales */}
+      <div
+        data-setting-section="clear-sales"
+        className="bg-card rounded-xl border border-red-200 p-6"
+      >
+        <div className="flex items-center gap-2 mb-4">
+          <AlertTriangle size={20} className="text-red-600" />
+          <h2 className="font-semibold text-red-600">{t('clearSales')}</h2>
+        </div>
+        <p className="text-sm text-muted-foreground mb-4">{t('clearSalesDescription')}</p>
+        <button
+          onClick={() => setClearSalesOpen(true)}
+          className="px-5 py-2 text-sm border border-red-300 text-red-600 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 font-medium"
+        >
+          {t('clearSalesButton')}
+        </button>
+        <ClearSalesDialog open={clearSalesOpen} onOpenChange={setClearSalesOpen} />
       </div>
 
       {/* Danger Zone: Initialize Database */}

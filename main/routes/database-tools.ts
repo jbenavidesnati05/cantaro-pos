@@ -18,6 +18,7 @@ import { clearJWTSecretCache } from '../security/jwt-secret';
 import { getHttpRequestSignal } from '../shutdown';
 import { googleDrive } from '../services/google-drive';
 import { isSupportedCurrencyCode } from '../../shared/currencies';
+import { clearSalesWithBackup } from '../services/clear-sales';
 import {
   LOCAL_BACKUP_RETENTION,
   getLastLocalBackupAt,
@@ -317,6 +318,35 @@ router.post(
       res.status(500).json({ error: 'Initialize failed' });
     } finally {
       if (restorePrepared) googleDrive.releaseDatabaseRestore();
+    }
+  }),
+);
+
+export const CLEAR_SALES_CONFIRM_PHRASE = 'CLEAR SALES';
+
+router.post(
+  '/clear-sales',
+  requirePermission('database.manage'),
+  requireMasterPin,
+  asyncHandler(async (req: Request, res: Response) => {
+    if (req.body?.confirmation_phrase !== CLEAR_SALES_CONFIRM_PHRASE) {
+      return res.status(400).json({ error: `Type "${CLEAR_SALES_CONFIRM_PHRASE}" to confirm` });
+    }
+    try {
+      const result = await clearSalesWithBackup(
+        {
+          includeCustomers: req.body?.include_customers === true,
+          includeCatalog: req.body?.include_catalog === true,
+        },
+        getHttpRequestSignal(req),
+      );
+      const localBackupFailed =
+        isLocalBackupEnabled() && retainBackupLocally(result.backupPath) === null;
+      res.json({ success: true, ...result, localBackupFailed });
+    } catch (error: unknown) {
+      res.locals.postHogError = error;
+      console.error('[DB Tools] clear sales error:', error);
+      res.status(500).json({ error: 'Clear sales failed' });
     }
   }),
 );

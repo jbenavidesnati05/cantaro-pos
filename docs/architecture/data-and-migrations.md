@@ -263,6 +263,9 @@ of `listBackups()`; restore one through `POST /api/db/restore` with the file pic
 channel preserve `local_backup_enabled` across the reset and copy their pre-reset backup here
 (`retainBackupLocally`) when the setting is on. A database restore uses the setting stored in the
 selected backup.
+`POST /api/db-tools/clear-sales` keeps the database file and deletes only sales data (see
+[`main/services/clear-sales.ts`](../../main/services/clear-sales.ts)); it also copies its
+pre-clear backup here when the setting is on.
 
 ### Durability
 
