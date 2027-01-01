@@ -265,7 +265,8 @@ channel preserve `local_backup_enabled` across the reset and copy their pre-rese
 selected backup.
 `POST /api/db-tools/clear-sales` keeps the database file and deletes only sales data (see
 [`main/services/clear-sales.ts`](../../main/services/clear-sales.ts)); it also copies its
-pre-clear backup here when the setting is on.
+pre-clear backup here when the setting is on. `POST /api/web-menu/apply` does the same with the
+backup it writes before applying a web menu update.
 
 ### Durability
 

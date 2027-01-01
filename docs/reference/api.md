@@ -643,6 +643,36 @@ Category, product, and add-on exports include `flo_csv_encoding=quote-v1` for re
 | `POST` | `/import/products`   | `catalog.import-export` | body: `csv`  | Body `csv` is the raw file text. Resolves `(category_parent, category)` against root parents first, falling back to an existing live non-root `parent -> child` pair only when no root parent matches and the pair uniquely identifies one live category; when the `category_parent` column is present and blank, matches an effective root category (including a legacy category whose parent is missing/soft-deleted) first or falls back to an unambiguous subcategory; when `category_parent` is omitted (flat CSVs), resolves `category` if unambiguous across all live categories and rejects ambiguous category names explicitly. New product rows and category-changing updates require an active category with an active, non-deleted ancestor chain, whereas an existing product identified by `id` may retain its unchanged non-deleted `category_id`. A supplied `id` matching a non-deleted product updates it; a missing or unrecognized `id` creates a product with a generated id unless the name and category already exist, in which case the row is skipped. Decodes `quote-v1` rows and ID-proven legacy product fields. Returns `created`, `updated`, `reactivated`, `skipped`, and `failed` counts plus per-row `errors`. |
 | `POST` | `/import/addons`     | `catalog.import-export` | body: `csv`  | Body `csv` is the raw file text. Decodes `quote-v1` rows and ID-proven legacy add-on fields, and reports counts plus per-row `errors`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
+### Web menu
+
+Router: `main/routes/web-menu.ts`. Full path: `/api/web-menu`. Service:
+`main/services/web-menu-sync.ts`.
+
+Brings the published menu at `https://cantaroarte.com/carta.json` into the catalog. Only products
+whose `coleccion` is `carta` are synced. Each field has one owner:
+
+- **The website owns** the description. It also owns name and category once linked: a change is
+  applied only when the website value differs from the last one seen (`products.web_synced`), so a
+  rename made in the POS survives until the website changes that field again.
+- **The POS owns** price, cost, stock, taxes, SKU, barcode, sale unit, images, add-ons, and
+  whether the product is active. The only price the website writes is the initial price of a
+  product it creates (`precio: null` becomes `0`), plus the price of a linked product whose POS
+  price is `0`.
+
+Products are linked through `products.web_id`; categories through `categories.web_id`, falling
+back to a normalized name match (accents, case and spaces ignored), then `slug`. An unlinked product
+links automatically when exactly one unlinked product in the same category has the same normalized
+name. Several matches need a decision. No match creates a new product (`cost 0`, no inventory
+tracking, inactive when `activo` is `false`), unless the same category has unlinked products to
+offer as link targets. Linked products that leave the website or are hidden there are reported in
+`notInWeb` and left unchanged. Nothing is deleted.
+
+| Method | Path | Authorization | Parameters | Response |
+| ------ | ---- | ------------- | ---------- | -------- |
+| `GET` | `/status` | `catalog.manage` | none | `{ lastSyncAt, lastResult }` from the `web_menu_last_sync_at` and `web_menu_last_sync_result` settings. |
+| `POST` | `/preview` | `catalog.manage` | none | Downloads `carta.json` (10 s timeout, 1 MB limit), validates it (`version` 1, field types, whole-peso prices, unique ids, known categories) and returns `{ token, plan }` without writing. The plan lists `newCategories`, `create`, `link`, `priceFills`, `updates`, `decisions` (`ambiguous` or `no_match`, with `candidates`), `notInWeb`, `skippedOtherCollections` and `totalChanges`. Errors carry a `code`: `offline` or `http` (`502`), `invalid` (`422`), `offline_mode` (`503`). |
+| `POST` | `/apply` | `catalog.manage` | body: `token`, `decisions` | `decisions` maps a website product id to `{ action: "create" }` or `{ action: "link", productId }`. Applies the menu reviewed under `token` (valid once, for 10 minutes; otherwise `409` `preview_expired`). Takes the maintenance lock, writes a backup, then applies everything in one transaction. An `ambiguous` match without a decision returns `409` `decision_required` with nothing changed. Returns `{ success, result, backupPath, localBackupFailed }`, where `result` counts `created`, `linked`, `updated`, `pricesFilled`, `categoriesCreated` and `totalChanges`. |
+
 ### Settings
 
 Router: `main/routes/settings.ts`. Full path: `/api/settings`.
