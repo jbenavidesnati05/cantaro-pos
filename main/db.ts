@@ -10394,6 +10394,26 @@ export const MIGRATIONS: { version: number; name: string; up: () => void }[] = [
       }
     },
   },
+  {
+    version: 126,
+    name: 'add_web_menu_links',
+    up: () => {
+      const productColumns = getColumns(db, 'products');
+      if (!productColumns.includes('web_id')) {
+        db.exec('ALTER TABLE products ADD COLUMN web_id TEXT DEFAULT NULL');
+      }
+      if (!productColumns.includes('web_synced')) {
+        db.exec('ALTER TABLE products ADD COLUMN web_synced TEXT DEFAULT NULL');
+      }
+      if (!getColumns(db, 'categories').includes('web_id')) {
+        db.exec('ALTER TABLE categories ADD COLUMN web_id TEXT DEFAULT NULL');
+      }
+      db.exec(`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_products_web_id ON products(web_id) WHERE web_id IS NOT NULL;
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_categories_web_id ON categories(web_id) WHERE web_id IS NOT NULL;
+      `);
+    },
+  },
 ];
 
 export function backfillWhatsAppMessageAttempts(
@@ -10593,6 +10613,7 @@ function createSchema(): void {
       slug TEXT,
       color TEXT,
       icon TEXT,
+      web_id TEXT DEFAULT NULL,
       deleted_at TEXT,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT DEFAULT CURRENT_TIMESTAMP
@@ -10625,6 +10646,8 @@ function createSchema(): void {
       tags TEXT,
       inventory_product_id TEXT DEFAULT NULL REFERENCES products(id),
       inventory_deduction_quantity REAL DEFAULT 1,
+      web_id TEXT DEFAULT NULL,
+      web_synced TEXT DEFAULT NULL,
       deleted_at TEXT,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
@@ -10992,6 +11015,8 @@ function createSchema(): void {
 
     CREATE INDEX IF NOT EXISTS idx_products_category ON products(category_id);
     CREATE INDEX IF NOT EXISTS idx_products_active   ON products(is_active);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_products_web_id ON products(web_id) WHERE web_id IS NOT NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_categories_web_id ON categories(web_id) WHERE web_id IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_orders_status     ON orders(status);
     CREATE INDEX IF NOT EXISTS idx_orders_created    ON orders(created_at);
     CREATE INDEX IF NOT EXISTS idx_orders_user       ON orders(user_id);
