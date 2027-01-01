@@ -43,6 +43,7 @@ const EXPECTED_MAINTENANCE_HANDLERS = [
   'POST /api/db-tools/initialize',
   'POST /api/db-tools/currency-reset',
   'POST /api/db-tools/clear-sales',
+  'POST /api/web-menu/apply',
 ];
 
 function readAllowlistedRoutes(): string[] {

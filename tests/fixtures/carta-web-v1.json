@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "generado": "2027-01-01T17:00:00Z",
+  "categorias": [
+    { "id": "cafe", "nombre": "Café", "coleccion": "carta", "orden": 1 },
+    { "id": "bebidas", "nombre": "Bebidas", "coleccion": "carta", "orden": 2 },
+    { "id": "lonchera", "nombre": "Lonchera", "coleccion": "carta", "orden": 3 },
+    { "id": "ceramica", "nombre": "Cerámica", "coleccion": "artesanias", "orden": 4 }
+  ],
+  "productos": [
+    {
+      "id": "cafe-negro",
+      "nombre": "Café negro",
+      "descripcion": "Sabor tradicional de la casa.",
+      "precio": 3000,
+      "categoria": "cafe",
+      "coleccion": "carta",
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": "carajillo",
+      "nombre": "Carajillo",
+      "descripcion": "Con aguardiente, brandy o licor de café.",
+      "precio": 8000,
+      "categoria": "cafe",
+      "coleccion": "carta",
+      "orden": 2,
+      "activo": true
+    },
+    {
+      "id": "agua-de-panela",
+      "nombre": "Agua de Panela",
+      "descripcion": null,
+      "precio": null,
+      "categoria": "bebidas",
+      "coleccion": "carta",
+      "orden": 1,
+      "activo": true
+    },
+    {
+      "id": "sanduche-cantaro",
+      "nombre": "Sanduche Cántaro",
+      "descripcion": "Pan blando, jamón, queso y salsa de la casa.",
+      "precio": 12000,
+      "categoria": "lonchera",
+      "coleccion": "carta",
+      "orden": 1,
+      "activo": false
+    },
+    {
+      "id": "matera-luna",
+      "nombre": "Matera Luna",
+      "descripcion": null,
+      "precio": 45000,
+      "categoria": "ceramica",
+      "coleccion": "artesanias",
+      "orden": 1,
+      "activo": true
+    }
+  ]
+}

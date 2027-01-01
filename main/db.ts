@@ -244,6 +244,7 @@ const DATABASE_MAINTENANCE_ROUTES = new Set([
   'POST /api/db-tools/initialize',
   'POST /api/db-tools/currency-reset',
   'POST /api/db-tools/clear-sales',
+  'POST /api/web-menu/apply',
 ]);
 
 function isDatabaseMaintenanceRoute(req: Request): boolean {
