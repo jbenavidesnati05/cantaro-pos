@@ -60,13 +60,6 @@ function main() {
   const db = getDatabase();
   assertEqualOrThrow(getCurrentSchemaVersion(), target.version - 1, 'setup: one version before');
 
-  db.exec(`
-    DROP INDEX IF EXISTS idx_products_web_id;
-    DROP INDEX IF EXISTS idx_categories_web_id;
-    ALTER TABLE products DROP COLUMN web_synced;
-    ALTER TABLE products DROP COLUMN web_id;
-    ALTER TABLE categories DROP COLUMN web_id;
-  `);
   db.prepare(
     `INSERT INTO categories (id, name, created_at, updated_at) VALUES ('c-old', 'Café', ?, ?)`,
   ).run(now(), now());
@@ -75,6 +68,7 @@ function main() {
      VALUES ('p-old', 'c-old', 'Café negro', 3500, 900, 12, ?, ?)`,
   ).run(now(), now());
   assertOrThrow(!columns('products').includes('web_id'), 'setup: legacy products lack web_id');
+  assertOrThrow(!columns('categories').includes('web_id'), 'setup: legacy categories lack web_id');
 
   MIGRATIONS.length = 0;
   MIGRATIONS.push(...originalMigrations);
