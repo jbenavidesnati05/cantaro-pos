@@ -23,6 +23,7 @@ import {
   AlertTriangle,
   Printer,
   QrCode,
+  Globe,
   ChevronUp,
   ChevronDown,
   Search,
@@ -40,6 +41,7 @@ import {
 import TagBadge, { tagLabel } from '@/components/pos/DietaryBadge';
 import { parseDbTimestamp } from '@/lib/utils';
 import ImageUploader from '@/components/products/ImageUploader';
+import { WebMenuSyncDialog } from '@/components/products/WebMenuSyncDialog';
 import dynamic from 'next/dynamic';
 import { getCurrencySymbol, getCountryByCode, getCurrencyUnitAdapter } from '@/lib/countries';
 import { roundCurrencyValue } from '@/lib/currency-input';
@@ -222,6 +224,7 @@ export default function ProductsPage() {
 
   const [showCsvModal, setShowCsvModal] = useState(false);
   const [showPrintMenuModal, setShowPrintMenuModal] = useState(false);
+  const [showWebMenuSync, setShowWebMenuSync] = useState(false);
   const [csvType, setCsvType] = useState<'categories' | 'products' | 'addons'>('categories');
   const [csvFile, setCsvFile] = useState<File | null>(null);
   const [csvResult, setCsvResult] = useState<Record<string, unknown> | null>(null);
@@ -1240,6 +1243,11 @@ export default function ProductsPage() {
             </Button>
             {activeTab === 'products' && (
               <>
+                {isOwnerOrManager && (
+                  <Button variant="outline" onClick={() => setShowWebMenuSync(true)}>
+                    <Globe size={16} className="me-1" /> {t('webMenuButton')}
+                  </Button>
+                )}
                 {isOwnerOrManager && (
                   <Button variant="outline" onClick={() => router.push('/settings?tab=qr-menu')}>
                     <QrCode size={16} className="me-1" /> {tQr('title')}
@@ -3104,6 +3112,13 @@ export default function ProductsPage() {
         </div>
       )}
       <PrintMenuModal open={showPrintMenuModal} onOpenChange={setShowPrintMenuModal} />
+      {isOwnerOrManager && (
+        <WebMenuSyncDialog
+          open={showWebMenuSync}
+          onOpenChange={setShowWebMenuSync}
+          onApplied={() => void fetchData()}
+        />
+      )}
       {ConfirmDialog}
     </div>
   );
